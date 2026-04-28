@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timer Application</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+        background: #f4f4f4;
+    }
+
+    #timer {
+        font-size: 50px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    #status {
+        font-size: 20px;
+        margin-bottom: 20px;
+        color: #555;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    /* Default colors */
+    #start { 
+        background-color: #e69407d8; 
+        color: white; 
+    }
+    
+    #start:hover {
+         background-color: z#d3966d; 
+            transform: scale(1.05); 
+    }
+
+    #pause {
+        
+        background-color: #129423; 
+        color: white;
+     }
+
+     #pause:hover{
+        background-color: #95eb83; 
+        transform: scale(1.05); }
+
+     
+    #reset { 
+        background-color: #f44336;
+         color: white; 
+    }
+
+    #reset:hover{
+         background-color: #f08372; 
+         transform: scale(1.05); 
+        }
+
+    
+
+    /* Hover effects */
+    button:hover {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Timer Application</h1>
+
+<div id="timer">00:00:00</div>
+<div id="status"></div>
+
+<button id="start">Start</button>
+<button id="pause">Pause</button>
+<button id="reset">Reset</button>
+
+<script>
+    let seconds = 0;
+    let minutes = 0;
+    let hours = 0;
+    let interval = null;
+
+    const timerDisplay = document.getElementById("timer");
+    const statusDisplay = document.getElementById("status");
+
+    function updateDisplay() {
+        let h = hours.toString().padStart(2, '0');
+        let m = minutes.toString().padStart(2, '0');
+        let s = seconds.toString().padStart(2, '0');
+        timerDisplay.textContent = `${h}:${m}:${s}`;
+    }
+
+    function startTimer() {
+        if (interval) return; /* prevent multiple intervals */
+
+        statusDisplay.textContent = "Status: Running";
+
+        interval = setInterval(function () {
+            seconds++;
+
+            if (seconds === 60) {
+                seconds = 0;
+                minutes++;
+            }
+
+            if (minutes === 60) {
+                minutes = 0;
+                hours++;
+            }
+
+            updateDisplay();
+        }, 1000);
+    }
+
+    function pauseTimer() {
+        if (!interval) return;
+
+        clearInterval(interval);
+        interval = null;
+        statusDisplay.textContent = "Status: Paused";
+    }
+
+    function resetTimer() {
+        clearInterval(interval);
+        interval = null;
+
+        seconds = 0;
+        minutes = 0;
+        hours = 0;
+
+        updateDisplay();
+        statusDisplay.textContent = "Status: Reset";
+    }
+
+    // Button event listeners
+    document.getElementById("start").addEventListener("click", function () {
+        startTimer();
+    });
+
+    document.getElementById("pause").addEventListener("click", function () {
+        pauseTimer();
+    });
+
+    document.getElementById("reset").addEventListener("click", function () {
+        resetTimer();
+    });
+
+    /* Keyboard shortcuts */
+    document.addEventListener("keydown", function (event) {
+        if (event.key.toLowerCase() === 's') {
+            startTimer();
+        } else if (event.key.toLowerCase() === 'p') {
+            pauseTimer();
+        } else if (event.key.toLowerCase() === 'r') {
+            resetTimer();
+        }
+    });
+
+    /* initialize display */
+    updateDisplay();
+</script>
+
+</body>
+</html>

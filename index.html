@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timer Application</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+        background: #f4f4f4;
+    }
+
+    #timer {
+        font-size: 50px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    #status {
+        font-size: 20px;
+        margin-bottom: 20px;
+        color: #555;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    /* Default colors */
+    #start { 
+        background-color: #e69407d8; 
+        color: white; 
+    }
+    
+    #start:hover {
+         background-color: z#d3966d; 
+            transform: scale(1.05); 
+    }
+
+    #pause {
+        
+        background-color: #129423; 
+        color: white;
+     }
+
+     #pause:hover{
+        background-color: #95eb83; 
+        transform: scale(1.05); }
+
+     
+    #reset { 
+        background-color: #f44336;
+         color: white; 
+    }
+
+    #reset:hover{
+         background-color: #f08372; 
+         transform: scale(1.05); 
+        }
+
+    
+
+    /* Hover effects */
+    button:hover {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Timer Application</h1>
+
+<div id="timer">00:00:00</div>
+<div id="status"></div>
+
+<button id="start">Start</button>
+<button id="pause">Pause</button>
+<button id="reset">Reset</button>
